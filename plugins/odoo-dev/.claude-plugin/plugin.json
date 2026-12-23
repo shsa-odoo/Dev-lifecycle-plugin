@@ -1,0 +1,21 @@
+{
+  "name": "odoo-dev",
+  "displayName": "Odoo Dev",
+  "version": "2.0.0",
+  "description": "Spec-first Odoo development: settles the functional and technical spec with the developer (drafting questions for the PO or tech lead when they don't know), then plans, builds in slices, verifies and reviews, with Odoo's official guidelines and the team's scope as the rules. Claude never commits or pushes.",
+  "author": { "name": "Sanjay Sharma" },
+  "keywords": ["odoo", "spec", "review", "tests"],
+  "userConfig": {
+    "notes_dir": {
+      "type": "directory",
+      "title": "Task notes folder",
+      "description": "Where each task's spec, plan, questions and review are kept. Leave empty for odoo-notes beside your checkouts (e.g. ~/odoo/odoo-notes). Must be outside every git checkout, and on your own disk (in a sandbox: a path shared with your machine)."
+    },
+    "allow_git_commit": {
+      "type": "boolean",
+      "title": "Let Claude run git commit",
+      "description": "Off by default: Claude leaves changes uncommitted and drafts the message. Push and posting on GitHub stay blocked either way.",
+      "default": false
+    }
+  }
+}

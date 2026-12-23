@@ -1,0 +1,33 @@
+---
+name: team-TEAM-scope
+description: TEAM_TITLE team scope. Read before any spec, plan, code or review that touches MODULE_LIST. Maps where things live in these modules, the rules the team's reviewers apply, and the team's review checklist.
+---
+
+# TEAM_TITLE team scope
+
+Owner: TEAM_OWNER. Last reviewed: REVIEW_DATE at REVISION.
+
+These notes are **a map, not the source of truth**: they tell you where to look; the code at the target revision decides. Verify every pointer before relying on it. When a pointer is wrong, log it as scope drift (note, claim, what the code does, `file:line`) in the task's notes and in the final report, so the owner can fix the note. Never edit these files during a task.
+
+## Areas
+
+Read only the notes for the modules the task touches.
+
+| Area | Modules | Note |
+| --- | --- | --- |
+AREA_ROWS
+
+## Team rules
+
+The rules our reviewers enforce on top of Odoo's own skills (`odoo-guidelines`, `odoo-web-guidelines`, `odoo-security`): [rules.md](rules.md). Read it before planning.
+
+## Review checklist
+
+The order and the checks our reviewers use: [review-checklist.md](review-checklist.md). `odoo-dev:self-review` and its reviewer agent apply it.
+
+## Who decides
+
+- Functional questions (behaviour, wording, scope): PO_CONTACT
+- Technical questions (approach, data model, other teams' code): TECH_CONTACT
+
+`odoo-dev:ask` addresses its drafted messages to them.

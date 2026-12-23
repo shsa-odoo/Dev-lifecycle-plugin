@@ -1,0 +1,9 @@
+## Running Odoo here
+<!-- Personal: goes in ~/.claude/CLAUDE.md on this developer's machine, not in the team plugin. -->
+- Checkouts: ODOO_PATH (community), ENTERPRISE_PATH (enterprise)
+- Python: PYTHON_CMD (Odoo needs PYTHON_VERSION)
+- Database: user DB_USER on localhost (password in ~/.pgpass); create a fresh database per task, named <task>-dev; never use or drop DEV_DB, my own database
+- My own server runs on port MY_PORT: never stop it, never switch branches under it
+- Tests: PYTHON_CMD ./odoo-bin --addons-path=ADDONS -d <db> -u <module> --test-tags /<module>:<Class>.<method> --stop-after-init
+- Hoot tests: --test-tags '/web:WebSuite.test_unit_desktop[@<module>/<path without .test.js>]'
+- Quirks: QUIRKS

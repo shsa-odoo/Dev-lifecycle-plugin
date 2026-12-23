@@ -1,0 +1,14 @@
+{
+  "name": "odoo-team-skills",
+  "description": "Odoo development for our teams: the odoo-dev cycle (spec, plan, build, verify, review) with Odoo's official house rules read from the local checkout at each branch's version, plus each team's own scope plugin.",
+  "owner": {
+    "name": "Sanjay Sharma"
+  },
+  "plugins": [
+    {
+      "name": "odoo-dev",
+      "source": "./plugins/odoo-dev",
+      "description": "Spec-first Odoo development: settles the functional and technical spec before code, drafts questions for the PO or tech lead, then plans, builds, verifies and reviews, with Odoo's official skills read from the local checkout."
+    }
+  ]
+}

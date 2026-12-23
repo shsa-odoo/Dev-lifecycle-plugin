@@ -1,0 +1,33 @@
+name: Test odoo-dev
+
+# Runs the hook and task-state tests on every pull request that touches the
+# plugin, so a broken guard never reaches the team through org sync.
+
+on:
+  pull_request:
+    paths:
+      - "plugins/odoo-dev/scripts/**"
+      - "plugins/odoo-dev/hooks/**"
+      - "plugins/odoo-dev/tests/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Hook and task-state tests
+        run: |
+          git config --global user.email ci@example.com
+          git config --global user.name ci
+          python3 -m unittest discover -s plugins/odoo-dev/tests -v
+      - name: JSON files parse
+        run: |
+          python3 -c "import json,sys; [json.load(open(p)) for p in sys.argv[1:]]" \
+            .claude-plugin/marketplace.json \
+            plugins/odoo-dev/.claude-plugin/plugin.json \
+            plugins/odoo-dev/hooks/hooks.json
