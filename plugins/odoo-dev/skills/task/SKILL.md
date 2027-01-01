@@ -34,6 +34,7 @@ The hooks enforce the first four. When one blocks you, say so and give the devel
 - You never commit, push or post on GitHub. You draft; the developer publishes.
 - No separate git worktree: the work happens on a branch in the developer's current checkout.
 - You do not run tests, install modules or start servers. You write the exact commands; the developer runs them and reports back.
+- In every markdown file you write, options (A, B, C...) go one per line as a `- A) ...` list, with a blank line before and after the list, so each option renders on its own line.
 
 ## Steps
 

@@ -29,7 +29,8 @@ Hi <name or role>, <N> quick decisions on <task, one line>:
 <Context: two lines. What the change does and where in the product the questions come up.>
 
 1. <question, answerable in one reply>
-   A) <option> → <what the user sees>   B) <option> → <...>
+   A) <option> → <what the user sees>
+   B) <option> → <...>
    My suggestion: A, because <one line>.
 2. ...
 

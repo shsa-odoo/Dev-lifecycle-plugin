@@ -25,7 +25,7 @@ patch ──> spec from commit message ──> coverage ──(reviewer: log not
 
 `<review>` = `<notes root>/review-<pr number or patch name>/`. The notes root is the plugin's `notes_dir` (`${user_config.notes_dir}`) or, when empty, `odoo-notes/` beside the checkouts in the folder Claude was started from. It must be outside every git checkout. Tell the reviewer the absolute path in one line.
 
-Files: `discussion.md` (the log note as pasted), `questions.md`, `log-note.md` (if asked), `review.md`. House rules go in `<review>/odoo-skills/`, extracted from the local community checkout at the PR's target branch as `odoo-dev:spec` describes under "Odoo's own skills", with the same stable guard.
+Files: `discussion.md` (the log note as pasted), `questions.md`, `log-note.md` (if asked), `review.md`. In every one of them, options (A, B, C...) go one per line as a `- A) ...` list, with a blank line before and after the list. House rules go in `<review>/odoo-skills/`, extracted from the local community checkout at the PR's target branch as `odoo-dev:spec` describes under "Odoo's own skills", with the same stable guard.
 
 ## Steps
 
@@ -86,7 +86,10 @@ Then reply "answered".
 
 ### Q1 · Functional: <topic>
 <the decision the code took, with file:line, and the scenario where it matters>
-A) <option>   B) <option>
+
+- A) <option>
+- B) <option>
+
 Answer: A   (recommended: <one line, file:line or guideline section>)
 ```
 

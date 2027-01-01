@@ -95,7 +95,11 @@ it goes to the PO or the TL. Then reply "answered" in the chat.
 ## For you
 ### Q1 · Functional: <topic>
 <one or two lines: a concrete scenario from this flow, file:line>
-A) <option>   B) <option>   C) <option>
+
+- A) <option>
+- B) <option>
+- C) <option>
+
 Answer: A   (recommended: <one-line reason, file:line or guideline section>)
 ```
 

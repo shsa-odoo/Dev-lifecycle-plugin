@@ -1,7 +1,7 @@
 {
   "name": "odoo-dev",
   "displayName": "Odoo Dev",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Spec-first Odoo development: settles the functional and technical spec with the developer (drafting questions for the PO or tech lead when they don't know), then plans, builds in slices, verifies and reviews, with Odoo's official guidelines and the team's scope as the rules. Claude never commits or pushes.",
   "author": { "name": "Sanjay Sharma" },
   "keywords": ["odoo", "spec", "review", "tests"],
