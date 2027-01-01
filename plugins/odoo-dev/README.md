@@ -67,6 +67,7 @@ Then restart Claude Code. With organization sync, updates arrive on their own.
 | Go back after approving | `reopen spec` or `reopen plan` |
 | Switch to another task | Tell Claude to close the current one (its notes are kept), then start the new one |
 | Review a diff outside a task | `/odoo-dev:self-review` |
+| Review a colleague's PR | `/odoo-dev:plan-a-review` with the PR's `.patch` file |
 | Finish | Read the diff, commit with `commit-message.md` from the notes, push yourself |
 
 ## What is inside
@@ -76,10 +77,11 @@ Then restart Claude Code. With organization sync, updates arrive on their own.
 | `/odoo-dev:task` | Entry point. Starts or resumes a task, keeps its memory in a notes folder outside the repositories, runs the right phase. |
 | `/odoo-dev:spec` | Maps the code and product flow, asks the developer to try the product (including the weird cases), then asks in two rounds: the 1-4 shape decisions in one multiple-choice picker, everything else in one `questions.md` with the recommended answers pre-filled (the developer changes only what they disagree with and replies "answered"). Writes `spec.md` with Given/When/Then criteria and an edge-case table, and has a fresh agent check it. |
 | `/odoo-dev:ask` | When the developer doesn't know: adds the question to the "For the PO" or "For the TL" section of `questions.md`, as one copy-paste message per person, and applies the answers when pasted back. A blocking question stops the spec from being approved. |
-| `/odoo-dev:plan` | Slices, files, a test per criterion and edge case (with how it fails without the change), consumers to re-check, guideline sections per file, commit split. |
+| `/odoo-dev:plan` | A short plan in plain words first: "With this change → We ensure", simpler ways considered (configuration, XML, CSS), what needs your answer, steps to check. Build details below it: slices, files, the necessary tests (with how each fails without the change), consumers to re-check, guideline sections per file, commit split. |
 | `/odoo-dev:build` | On a branch in the current checkout (never a separate worktree), slice by slice: only the necessary tests, smallest change, lint only added lines, targeted test commands for the developer to run, stop when the plan is wrong. |
 | `/odoo-dev:verify` | A checklist for the developer to run (test commands, every criterion and edge case, the flow around it, the server log); Claude fixes what they report and records the results. |
 | `/odoo-dev:self-review` | Functional → core logic → house and team rules → translations / upgrade / consumers → nits, with an independent reviewer agent; every finding verified; summary and commit message drafted. |
+| `/odoo-dev:plan-a-review` | For the reviewer of someone else's PR: reads it as one patch file, rebuilds the spec from the commit messages and checks coverage, asks for the log note decisions, reviews in the same order with `diff-reviewer`, lists the questions the developer should have asked for the reviewer to answer, offers to draft the log note for the developer, and writes `review.md` in a fixed format. Read-only; never posts. |
 | `/odoo-dev:team-setup` | With a team lead: builds the `team-<name>` plugin (scope notes per area, team rules, review checklist, who decides) and each developer's local test setup. |
 | Agents | `code-mapper` (read-only code map with file:line), `spec-checker` (tests the spec, not the code), `diff-reviewer` (reviews a diff it did not write). |
 | Odoo's skills | `odoo-guidelines`, `odoo-web-guidelines`, `odoo-security`, `odoo-git`, `odoo-review`, read from your local community checkout, never fetched: once per task they are extracted (`git archive`) into `<notes>/odoo-skills/` from the target branch, or from `origin/master` when the target branch has no `skills/` folder (every stable branch today). On a stable target, a **stable guard** holds each checkout to its own version: process, security, git and the stable policy apply as written; every API or syntax rule is checked with `git grep` at that checkout's target branch, and the target's form wins (e.g. `_sql_constraints` on 17.0, not master's `models.Constraint`). |

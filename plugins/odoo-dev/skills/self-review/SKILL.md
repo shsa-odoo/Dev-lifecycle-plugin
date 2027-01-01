@@ -8,7 +8,7 @@ description: Review an Odoo change before a human does - functional first, then 
 The order is the one our reviewers use, because a functional problem makes every later comment moot:
 
 1. **Functional:** does the diff do what `spec.md` says, for every AC and edge case? Side effects on the flows around it?
-2. **Core logic:** correctness of the important files first (models, flows, security, performance): empty and multi-record sets, multi-company, archived records, other languages, concurrent users, portal and public users where they apply; queries in loops.
+2. **Core logic:** correctness of the important files first (models, flows, security, performance): empty and multi-record sets, multi-company, archived records, other languages, concurrent users, portal and public users where they apply; queries in loops. New code that has a sibling doing the same job (another route, service call or provider method): compare decorators, guards, billing, call tracking, timeouts and retries, and response shape with that sibling; each unexplained difference is a finding.
 3. **Rules:** Odoo's `odoo-review` from `<notes>/odoo-skills/` on the diff (it dispatches each file to its `odoo-guidelines`, `odoo-web-guidelines` and `odoo-security` sections), `odoo-guidelines/guidelines/stable.md` and the stable guard on a stable branch (a rule is a finding only in the form that exists at that checkout's target branch), and the team scope's rules and review checklist.
 4. **Scenarios the diff never shows:** translations (new strings wrapped and exported), upgrade (does stored data change? is the upgrade script there?), consumers from the spec's section 8, existing data and already-placed snippets for website changes.
 5. **Nits:** naming, comments, commit split and messages, last.
@@ -23,7 +23,7 @@ The order is the one our reviewers use, because a functional problem makes every
 
 ## Hand-off
 
-- `<notes>/review.md`: the findings kept, each with file:line, the defect, the scenario that shows it, the fix or why it stays; the ones dropped and why; defects found outside the change.
+- `<notes>/review.md`: the findings kept, each in plain words as **Current code** (the lines, with file:line), **Problem it has** (what goes wrong, for whom, when), **Suggested fix** (or why it stays); the ones dropped and why; defects found outside the change.
 - `<notes>/commit-message.md`: per `odoo-git`, one message per commit of the plan's split: `[TAG] module: summary` under 72 characters, blank line, a why-first body wrapped at 72, the task reference trailer the developer gives (never invent one).
 - `<notes>/summary.md`: per AC, what was built and how it was proven; tests added; acceptance results; findings left open; files changed per repository; what the reviewer should look at first.
 

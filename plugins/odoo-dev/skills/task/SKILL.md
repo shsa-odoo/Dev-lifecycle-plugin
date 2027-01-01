@@ -1,6 +1,6 @@
 ---
 name: task
-description: Start or continue an Odoo development task (a spec, ticket, user story, bug or feature to implement, fix or extend). Runs the cycle with gates - spec (functional and technical), plan, build in slices, verify, review - and keeps the task's memory in a notes folder outside the repositories. Replaces the older odoo-spec-grill skill. Use first whenever someone gives Odoo work to implement, or says continue, resume or status on a task. Not for questions about the code, explanations, or reviewing an existing diff (that is odoo-dev:self-review).
+description: Start or continue an Odoo development task (a spec, ticket, user story, bug or feature to implement, fix or extend). Runs the cycle with gates - spec (functional and technical), plan, build in slices, verify, review - and keeps the task's memory in a notes folder outside the repositories. Replaces the older odoo-spec-grill skill. Use first whenever someone gives Odoo work to implement, or says continue, resume or status on a task. Not for questions about the code, explanations, or reviewing an existing diff (that is odoo-dev:self-review), or reviewing a colleague's PR (that is odoo-dev:plan-a-review).
 argument-hint: "[spec text, path to a spec file, or 'status' / 'resume <notes folder>']"
 ---
 
